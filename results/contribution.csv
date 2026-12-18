@@ -1,0 +1,127 @@
+part,method,seeds,group,cut_ratio_mean,cut_ratio_std
+A,"GNN+RL (reference, main experiment)",5,synthetic_100,0.6154,0.0046
+A,"GNN+RL (reference, main experiment)",5,synthetic_200,0.6339,0.0089
+A,"GNN+RL (reference, main experiment)",5,synthetic_300,0.5960,0.0003
+A,"GNN+RL (reference, main experiment)",5,karate,0.5769,0.0324
+A,"GNN+RL (reference, main experiment)",5,les_miserables,0.5583,0.0162
+A,"GNN+RL (reference, main experiment)",5,davis_women,0.7753,0.0000
+A,"GNN+RL (reference, main experiment)",5,snap_email_eu_core,0.5777,0.0004
+A,+ neighbour fractions,5,synthetic_100,0.6119,0.0086
+A,+ neighbour fractions,5,synthetic_200,0.6372,0.0050
+A,+ neighbour fractions,5,synthetic_300,0.5970,0.0051
+A,+ neighbour fractions,5,karate,0.6026,0.0000
+A,+ neighbour fractions,5,les_miserables,0.5528,0.0324
+A,+ neighbour fractions,5,davis_women,0.7933,0.0360
+A,+ neighbour fractions,5,snap_email_eu_core,0.5901,0.0122
+A,"+ imitation warm start, then RL",5,synthetic_100,0.5598,0.0329
+A,"+ imitation warm start, then RL",5,synthetic_200,0.6044,0.0258
+A,"+ imitation warm start, then RL",5,synthetic_300,0.5475,0.0217
+A,"+ imitation warm start, then RL",5,karate,0.6000,0.0126
+A,"+ imitation warm start, then RL",5,les_miserables,0.5181,0.0335
+A,"+ imitation warm start, then RL",5,davis_women,0.7348,0.0352
+A,"+ imitation warm start, then RL",5,snap_email_eu_core,0.5712,0.0070
+A,"+ both, then RL",5,synthetic_100,0.5632,0.0517
+A,"+ both, then RL",5,synthetic_200,0.5942,0.0393
+A,"+ both, then RL",5,synthetic_300,0.5390,0.0585
+A,"+ both, then RL",5,karate,0.5897,0.0281
+A,"+ both, then RL",5,les_miserables,0.5157,0.0351
+A,"+ both, then RL",5,davis_women,0.7596,0.0315
+A,"+ both, then RL",5,snap_email_eu_core,0.5747,0.0053
+A,Imitation only (no RL),5,synthetic_100,0.5673,0.0337
+A,Imitation only (no RL),5,synthetic_200,0.6048,0.0258
+A,Imitation only (no RL),5,synthetic_300,0.5565,0.0274
+A,Imitation only (no RL),5,karate,0.6000,0.0126
+A,Imitation only (no RL),5,les_miserables,0.5173,0.0327
+A,Imitation only (no RL),5,davis_women,0.7348,0.0352
+A,Imitation only (no RL),5,snap_email_eu_core,0.5701,0.0065
+A,Imitation only + neighbour fractions (no RL),5,synthetic_100,0.5585,0.0565
+A,Imitation only + neighbour fractions (no RL),5,synthetic_200,0.5885,0.0499
+A,Imitation only + neighbour fractions (no RL),5,synthetic_300,0.5411,0.0743
+A,Imitation only + neighbour fractions (no RL),5,karate,0.5872,0.0308
+A,Imitation only + neighbour fractions (no RL),5,les_miserables,0.5063,0.0297
+A,Imitation only + neighbour fractions (no RL),5,davis_women,0.7393,0.0446
+A,Imitation only + neighbour fractions (no RL),5,snap_email_eu_core,0.5752,0.0033
+A,"Sequential fill (BFS order, no learning)",1,synthetic_100,0.6186,0.0000
+A,"Sequential fill (BFS order, no learning)",1,synthetic_200,0.6384,0.0000
+A,"Sequential fill (BFS order, no learning)",1,synthetic_300,0.5962,0.0000
+A,"Sequential fill (BFS order, no learning)",1,karate,0.6026,0.0000
+A,"Sequential fill (BFS order, no learning)",1,les_miserables,0.5512,0.0000
+A,"Sequential fill (BFS order, no learning)",1,davis_women,0.7753,0.0000
+A,"Sequential fill (BFS order, no learning)",1,snap_email_eu_core,0.5776,0.0000
+A,Greedy (BFS order),1,synthetic_100,0.4892,0.0000
+A,Greedy (BFS order),1,synthetic_200,0.5640,0.0000
+A,Greedy (BFS order),1,synthetic_300,0.5021,0.0000
+A,Greedy (BFS order),1,karate,0.6154,0.0000
+A,Greedy (BFS order),1,les_miserables,0.4606,0.0000
+A,Greedy (BFS order),1,davis_women,0.7416,0.0000
+A,Greedy (BFS order),1,snap_email_eu_core,0.5619,0.0000
+A,Greedy + refinement,1,synthetic_100,0.3101,0.0000
+A,Greedy + refinement,1,synthetic_200,0.3183,0.0000
+A,Greedy + refinement,1,synthetic_300,0.2150,0.0000
+A,Greedy + refinement,1,karate,0.6026,0.0000
+A,Greedy + refinement,1,les_miserables,0.3268,0.0000
+A,Greedy + refinement,1,davis_women,0.4831,0.0000
+A,Greedy + refinement,1,snap_email_eu_core,0.5266,0.0000
+B,"GNN+RL, bfs order",5,synthetic_100,0.6154,0.0046
+B,"GNN+RL, bfs order",5,synthetic_200,0.6339,0.0089
+B,"GNN+RL, bfs order",5,synthetic_300,0.5960,0.0003
+B,"GNN+RL, bfs order",5,karate,0.5769,0.0324
+B,"GNN+RL, bfs order",5,les_miserables,0.5583,0.0162
+B,"GNN+RL, bfs order",5,davis_women,0.7753,0.0000
+B,"GNN+RL, bfs order",5,snap_email_eu_core,0.5777,0.0004
+B,"Sequential fill, bfs order",1,synthetic_100,0.6186,0.0000
+B,"Sequential fill, bfs order",1,synthetic_200,0.6384,0.0000
+B,"Sequential fill, bfs order",1,synthetic_300,0.5962,0.0000
+B,"Sequential fill, bfs order",1,karate,0.6026,0.0000
+B,"Sequential fill, bfs order",1,les_miserables,0.5512,0.0000
+B,"Sequential fill, bfs order",1,davis_women,0.7753,0.0000
+B,"Sequential fill, bfs order",1,snap_email_eu_core,0.5776,0.0000
+B,"Greedy, bfs order",1,synthetic_100,0.4892,0.0000
+B,"Greedy, bfs order",1,synthetic_200,0.5640,0.0000
+B,"Greedy, bfs order",1,synthetic_300,0.5021,0.0000
+B,"Greedy, bfs order",1,karate,0.6154,0.0000
+B,"Greedy, bfs order",1,les_miserables,0.4606,0.0000
+B,"Greedy, bfs order",1,davis_women,0.7416,0.0000
+B,"Greedy, bfs order",1,snap_email_eu_core,0.5619,0.0000
+B,"GNN+RL, degree order",5,synthetic_100,0.7291,0.0032
+B,"GNN+RL, degree order",5,synthetic_200,0.7315,0.0031
+B,"GNN+RL, degree order",5,synthetic_300,0.7329,0.0010
+B,"GNN+RL, degree order",5,karate,0.6564,0.0051
+B,"GNN+RL, degree order",5,les_miserables,0.4425,0.0170
+B,"GNN+RL, degree order",5,davis_women,0.7146,0.0090
+B,"GNN+RL, degree order",5,snap_email_eu_core,0.4949,0.0029
+B,"Sequential fill, degree order",1,synthetic_100,0.7304,0.0000
+B,"Sequential fill, degree order",1,synthetic_200,0.7305,0.0000
+B,"Sequential fill, degree order",1,synthetic_300,0.7336,0.0000
+B,"Sequential fill, degree order",1,karate,0.6538,0.0000
+B,"Sequential fill, degree order",1,les_miserables,0.4331,0.0000
+B,"Sequential fill, degree order",1,davis_women,0.7191,0.0000
+B,"Sequential fill, degree order",1,snap_email_eu_core,0.4929,0.0000
+B,"Greedy, degree order",1,synthetic_100,0.3207,0.0000
+B,"Greedy, degree order",1,synthetic_200,0.3703,0.0000
+B,"Greedy, degree order",1,synthetic_300,0.3752,0.0000
+B,"Greedy, degree order",1,karate,0.5385,0.0000
+B,"Greedy, degree order",1,les_miserables,0.3622,0.0000
+B,"Greedy, degree order",1,davis_women,0.5730,0.0000
+B,"Greedy, degree order",1,snap_email_eu_core,0.4596,0.0000
+B,"GNN+RL, random order",5,synthetic_100,0.7306,0.0125
+B,"GNN+RL, random order",5,synthetic_200,0.7520,0.0031
+B,"GNN+RL, random order",5,synthetic_300,0.7481,0.0027
+B,"GNN+RL, random order",5,karate,0.7897,0.0192
+B,"GNN+RL, random order",5,les_miserables,0.7543,0.0151
+B,"GNN+RL, random order",5,davis_women,0.7708,0.0055
+B,"GNN+RL, random order",5,snap_email_eu_core,0.7507,0.0017
+B,"Sequential fill, random order",1,synthetic_100,0.7455,0.0000
+B,"Sequential fill, random order",1,synthetic_200,0.7557,0.0000
+B,"Sequential fill, random order",1,synthetic_300,0.7518,0.0000
+B,"Sequential fill, random order",1,karate,0.8205,0.0000
+B,"Sequential fill, random order",1,les_miserables,0.7402,0.0000
+B,"Sequential fill, random order",1,davis_women,0.7753,0.0000
+B,"Sequential fill, random order",1,snap_email_eu_core,0.7516,0.0000
+B,"Greedy, random order",1,synthetic_100,0.4876,0.0000
+B,"Greedy, random order",1,synthetic_200,0.4170,0.0000
+B,"Greedy, random order",1,synthetic_300,0.3274,0.0000
+B,"Greedy, random order",1,karate,0.6026,0.0000
+B,"Greedy, random order",1,les_miserables,0.2598,0.0000
+B,"Greedy, random order",1,davis_women,0.5730,0.0000
+B,"Greedy, random order",1,snap_email_eu_core,0.5528,0.0000

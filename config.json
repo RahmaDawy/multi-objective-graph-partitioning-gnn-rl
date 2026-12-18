@@ -1,0 +1,21 @@
+{
+  "k": 4,
+  "eps": 0.05,
+  "w_cut": 1.0,
+  "w_bal": 0.5,
+  "seed": 0,
+  "iters": 400,
+  "batch": 8,
+  "train_graphs": 200,
+  "val_graphs": 10,
+  "val_every": 25,
+  "hidden": 64,
+  "lr": 0.0003,
+  "vf_coef": 0.5,
+  "ent_coef": 0.01,
+  "out": "results",
+  "ppo_epochs": 4,
+  "clip": 0.2,
+  "bc_iters": 100,
+  "bc_lr": 0.001
+}

@@ -1,0 +1,46 @@
+part,method,group,ari_mean,ari_std,n_seeds
+Baselines,Random balanced,synthetic_100,0.0096,0.0055,5
+Baselines,Random balanced,synthetic_200,-0.0016,0.0028,5
+Baselines,Random balanced,synthetic_300,-0.0005,0.0014,5
+Baselines,Sequential fill (no learning),synthetic_100,0.1471,0.0000,1
+Baselines,Sequential fill (no learning),synthetic_200,0.1657,0.0000,1
+Baselines,Sequential fill (no learning),synthetic_300,0.2458,0.0000,1
+Baselines,Greedy (BFS order),synthetic_100,0.2658,0.0000,1
+Baselines,Greedy (BFS order),synthetic_200,0.2252,0.0000,1
+Baselines,Greedy (BFS order),synthetic_300,0.3723,0.0000,1
+Baselines,Greedy + refinement,synthetic_100,0.6520,0.0000,1
+Baselines,Greedy + refinement,synthetic_200,0.6873,0.0000,1
+Baselines,Greedy + refinement,synthetic_300,0.8974,0.0000,1
+Baselines,"GNN, unsupervised (no RL)",synthetic_100,0.3049,0.1297,5
+Baselines,"GNN, unsupervised (no RL)",synthetic_200,0.1801,0.1578,5
+Baselines,"GNN, unsupervised (no RL)",synthetic_300,0.0484,0.0180,5
+Main,GNN+RL (proposed),synthetic_100,0.1521,0.0078,5
+Main,GNN+RL (proposed),synthetic_200,0.1722,0.0131,5
+Main,GNN+RL (proposed),synthetic_300,0.2461,0.0008,5
+Main,GAT+RL (alternative encoder),synthetic_100,0.1471,0.0000,5
+Main,GAT+RL (alternative encoder),synthetic_200,0.1657,0.0000,5
+Main,GAT+RL (alternative encoder),synthetic_300,0.2458,0.0000,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_100,0.1471,0.0021,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_200,0.1645,0.0037,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_300,0.2450,0.0060,5
+Main,"RL, MLP (no GNN)",synthetic_100,0.1448,0.0046,5
+Main,"RL, MLP (no GNN)",synthetic_200,0.1608,0.0086,5
+Main,"RL, MLP (no GNN)",synthetic_300,0.2421,0.0075,5
+Main,"GNN+RL, no context (ablation)",synthetic_100,0.1500,0.0093,5
+Main,"GNN+RL, no context (ablation)",synthetic_200,0.1660,0.0019,5
+Main,"GNN+RL, no context (ablation)",synthetic_300,0.2458,0.0000,5
+Contribution,+ neighbour fractions,synthetic_100,0.1591,0.0150,5
+Contribution,+ neighbour fractions,synthetic_200,0.1719,0.0102,5
+Contribution,+ neighbour fractions,synthetic_300,0.2475,0.0080,5
+Contribution,"+ imitation warm start, then RL",synthetic_100,0.2191,0.0476,5
+Contribution,"+ imitation warm start, then RL",synthetic_200,0.2120,0.0337,5
+Contribution,"+ imitation warm start, then RL",synthetic_300,0.3225,0.0304,5
+Contribution,"+ both, then RL",synthetic_100,0.2225,0.0734,5
+Contribution,"+ both, then RL",synthetic_200,0.2315,0.0572,5
+Contribution,"+ both, then RL",synthetic_300,0.3397,0.0975,5
+Contribution,"GNN+RL, degree order",synthetic_100,-0.0002,0.0002,5
+Contribution,"GNN+RL, degree order",synthetic_200,0.0079,0.0019,5
+Contribution,"GNN+RL, degree order",synthetic_300,0.0076,0.0006,5
+Contribution,"GNN+RL, random order",synthetic_100,0.0417,0.0137,5
+Contribution,"GNN+RL, random order",synthetic_200,-0.0024,0.0005,5
+Contribution,"GNN+RL, random order",synthetic_300,0.0001,0.0020,5

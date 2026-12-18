@@ -1,0 +1,13 @@
+eps,method,cut_ratio_mean,cut_ratio_std,imbalance_mean,imbalance_std,n_seeds,all_feasible
+0.0,GNN+RL (proposed),0.6285,0.0058,0.0053,0.0000,5,True
+0.0,Greedy + refinement,0.5317,0.0000,0.0053,0.0000,5,True
+0.0,Random balanced,0.7524,0.0044,0.0053,0.0000,5,True
+0.05,GNN+RL (proposed),0.6166,0.0047,0.0680,0.0000,5,True
+0.05,Greedy + refinement,0.3240,0.0000,0.0389,0.0000,5,True
+0.05,Random balanced,0.7499,0.0065,0.0662,0.0017,5,True
+0.1,GNN+RL (proposed),0.5985,0.0143,0.1201,0.0000,5,True
+0.1,Greedy + refinement,0.3033,0.0000,0.0667,0.0000,5,True
+0.1,Random balanced,0.7510,0.0048,0.1084,0.0060,5,True
+0.2,GNN+RL (proposed),0.5808,0.0018,0.2101,0.0000,5,True
+0.2,Greedy + refinement,0.3544,0.0000,0.1575,0.0000,5,True
+0.2,Random balanced,0.7494,0.0036,0.1558,0.0132,5,True

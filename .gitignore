@@ -1,0 +1,18 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Downloaded SNAP data (users download it with: python src/download_data.py)
+data/raw/email-Eu-core*
+
+# Scratch test output
+test_run/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

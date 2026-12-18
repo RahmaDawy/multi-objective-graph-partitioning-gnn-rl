@@ -1,0 +1,6 @@
+Environment used to produce the reported results
+Python 3.11.9 (Windows, CPU only)
+matplotlib==3.11.2
+networkx==3.6.1
+numpy==2.4.6
+torch==2.16.0

@@ -1,0 +1,30 @@
+C:\Users\rahma\OneDrive\Desktop\graph-rl-partitioning\src\train.py:91: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  print(f"[{args.variant} s{args.seed}] imitation it {it:4d} loss {float(loss):.4f} "
+[gnn_bc s1] imitation it    0 loss 1.1162 acc 0.515
+[gnn_bc s1] imitation it   20 loss 0.8263 acc 0.629
+[gnn_bc s1] imitation it   40 loss 0.7053 acc 0.722
+[gnn_bc s1] imitation it   60 loss 0.5917 acc 0.819
+[gnn_bc s1] imitation it   80 loss 0.5167 acc 0.834
+[gnn_bc s1] imitation it   99 loss 0.3708 acc 0.879
+[gnn_bc s1] it    0 train_cut 0.5417 ent 0.548 val nan t=35s
+[gnn_bc s1] it   20 train_cut 0.6233 ent 0.321 val nan t=49s
+[gnn_bc s1] it   40 train_cut 0.6122 ent 0.213 val nan t=65s
+[gnn_bc s1] it   60 train_cut 0.5989 ent 0.233 val nan t=79s
+[gnn_bc s1] it   80 train_cut 0.6185 ent 0.202 val nan t=93s
+[gnn_bc s1] it  100 train_cut 0.6018 ent 0.269 val nan t=108s
+[gnn_bc s1] it  120 train_cut 0.6145 ent 0.163 val nan t=122s
+[gnn_bc s1] it  140 train_cut 0.6560 ent 0.069 val nan t=138s
+[gnn_bc s1] it  160 train_cut 0.6252 ent 0.074 val nan t=152s
+[gnn_bc s1] it  180 train_cut 0.6219 ent 0.086 val nan t=167s
+[gnn_bc s1] it  200 train_cut 0.6207 ent 0.141 val nan t=182s
+[gnn_bc s1] it  220 train_cut 0.5797 ent 0.264 val nan t=195s
+[gnn_bc s1] it  240 train_cut 0.6181 ent 0.272 val nan t=209s
+[gnn_bc s1] it  260 train_cut 0.5976 ent 0.204 val nan t=223s
+[gnn_bc s1] it  280 train_cut 0.6301 ent 0.080 val nan t=237s
+[gnn_bc s1] it  300 train_cut 0.6479 ent 0.090 val nan t=251s
+[gnn_bc s1] it  320 train_cut 0.6079 ent 0.188 val nan t=263s
+[gnn_bc s1] it  340 train_cut 0.6381 ent 0.207 val nan t=277s
+[gnn_bc s1] it  360 train_cut 0.6267 ent 0.225 val nan t=291s
+[gnn_bc s1] it  380 train_cut 0.5854 ent 0.268 val nan t=305s
+[gnn_bc s1] it  399 train_cut 0.6532 ent 0.148 val 0.6510 t=318s

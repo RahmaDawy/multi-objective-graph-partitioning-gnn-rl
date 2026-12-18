@@ -1,0 +1,30 @@
+C:\Users\rahma\OneDrive\Desktop\graph-rl-partitioning\src\train.py:91: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  print(f"[{args.variant} s{args.seed}] imitation it {it:4d} loss {float(loss):.4f} "
+[gnn_nbr_bc s1] imitation it    0 loss 1.1801 acc 0.288
+[gnn_nbr_bc s1] imitation it   20 loss 0.9377 acc 0.676
+[gnn_nbr_bc s1] imitation it   40 loss 0.7056 acc 0.764
+[gnn_nbr_bc s1] imitation it   60 loss 0.5890 acc 0.804
+[gnn_nbr_bc s1] imitation it   80 loss 0.5408 acc 0.758
+[gnn_nbr_bc s1] imitation it   99 loss 0.4085 acc 0.842
+[gnn_nbr_bc s1] it    0 train_cut 0.5850 ent 0.531 val nan t=37s
+[gnn_nbr_bc s1] it   20 train_cut 0.6255 ent 0.416 val nan t=52s
+[gnn_nbr_bc s1] it   40 train_cut 0.5941 ent 0.339 val nan t=68s
+[gnn_nbr_bc s1] it   60 train_cut 0.6053 ent 0.271 val nan t=83s
+[gnn_nbr_bc s1] it   80 train_cut 0.6053 ent 0.270 val nan t=98s
+[gnn_nbr_bc s1] it  100 train_cut 0.5906 ent 0.215 val nan t=114s
+[gnn_nbr_bc s1] it  120 train_cut 0.5951 ent 0.262 val nan t=128s
+[gnn_nbr_bc s1] it  140 train_cut 0.6598 ent 0.177 val nan t=143s
+[gnn_nbr_bc s1] it  160 train_cut 0.6051 ent 0.248 val nan t=157s
+[gnn_nbr_bc s1] it  180 train_cut 0.6024 ent 0.269 val nan t=172s
+[gnn_nbr_bc s1] it  200 train_cut 0.6379 ent 0.218 val nan t=186s
+[gnn_nbr_bc s1] it  220 train_cut 0.6055 ent 0.199 val nan t=200s
+[gnn_nbr_bc s1] it  240 train_cut 0.6377 ent 0.137 val nan t=214s
+[gnn_nbr_bc s1] it  260 train_cut 0.6248 ent 0.135 val nan t=228s
+[gnn_nbr_bc s1] it  280 train_cut 0.6149 ent 0.219 val nan t=243s
+[gnn_nbr_bc s1] it  300 train_cut 0.6334 ent 0.274 val nan t=257s
+[gnn_nbr_bc s1] it  320 train_cut 0.5836 ent 0.305 val nan t=270s
+[gnn_nbr_bc s1] it  340 train_cut 0.6064 ent 0.314 val nan t=285s
+[gnn_nbr_bc s1] it  360 train_cut 0.5941 ent 0.354 val nan t=300s
+[gnn_nbr_bc s1] it  380 train_cut 0.6122 ent 0.329 val nan t=315s
+[gnn_nbr_bc s1] it  399 train_cut 0.6579 ent 0.206 val 0.6510 t=329s
