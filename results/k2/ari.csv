@@ -1,0 +1,25 @@
+part,method,group,ari_mean,ari_std,n_seeds
+Baselines,Random balanced,synthetic_100,-0.0006,0.0014,5
+Baselines,Random balanced,synthetic_200,-0.0000,0.0033,5
+Baselines,Random balanced,synthetic_300,0.0004,0.0034,5
+Baselines,Sequential fill (no learning),synthetic_100,0.7130,0.0000,1
+Baselines,Sequential fill (no learning),synthetic_200,0.2567,0.0000,1
+Baselines,Sequential fill (no learning),synthetic_300,0.5171,0.0000,1
+Baselines,Greedy (BFS order),synthetic_100,0.7130,0.0000,1
+Baselines,Greedy (BFS order),synthetic_200,0.2567,0.0000,1
+Baselines,Greedy (BFS order),synthetic_300,0.5171,0.0000,1
+Baselines,Greedy + refinement,synthetic_100,1.0000,0.0000,1
+Baselines,Greedy + refinement,synthetic_200,1.0000,0.0000,1
+Baselines,Greedy + refinement,synthetic_300,1.0000,0.0000,1
+Baselines,"GNN, unsupervised (no RL)",synthetic_100,0.2439,0.2658,5
+Baselines,"GNN, unsupervised (no RL)",synthetic_200,0.0805,0.1467,5
+Baselines,"GNN, unsupervised (no RL)",synthetic_300,0.0238,0.0399,5
+Main,GNN+RL (proposed),synthetic_100,0.7130,0.0000,5
+Main,GNN+RL (proposed),synthetic_200,0.2567,0.0000,5
+Main,GNN+RL (proposed),synthetic_300,0.5171,0.0000,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_100,0.8214,0.1327,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_200,0.5304,0.3352,5
+Main,GNN+PPO (alternative RL algorithm),synthetic_300,0.7050,0.2301,5
+Main,"RL, MLP (no GNN)",synthetic_100,0.7130,0.0000,5
+Main,"RL, MLP (no GNN)",synthetic_200,0.2567,0.0000,5
+Main,"RL, MLP (no GNN)",synthetic_300,0.5171,0.0000,5

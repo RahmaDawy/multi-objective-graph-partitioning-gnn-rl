@@ -15,15 +15,16 @@ import time
 
 import numpy as np
 
-from baselines import greedy, greedy_refine, random_balanced
+from baselines import greedy, greedy_refine, random_balanced, sequential_fill
 from env import evaluate_partition
 from gnn_baseline import dmon_partition
 from graphs import build_test_sets
 
 MAIN_WBAL = 0.5  # reward weight used for the main comparison
-METHOD_ORDER = ["random", "greedy", "greedy_refine", "gnn_dmon", "mlp", "gnn_noctx", "gat", "gnn_ppo", "gnn"]
+METHOD_ORDER = ["random", "fill", "greedy", "greedy_refine", "gnn_dmon", "mlp", "gnn_noctx", "gat", "gnn_ppo", "gnn"]
 NAMES = {
     "random": "Random balanced",
+    "fill": "Sequential fill (no learning)",
     "greedy": "Greedy (BFS order)",
     "greedy_refine": "Greedy + refinement",
     "gnn_dmon": "GNN, unsupervised (no RL)",
@@ -33,14 +34,14 @@ NAMES = {
     "gnn_ppo": "GNN+PPO (alternative RL algorithm)",
     "gnn": "GNN+RL (proposed)",
 }
-COLORS = {"random": "gray", "greedy": "C7", "greedy_refine": "C8", "gnn_dmon": "C9",
+COLORS = {"random": "gray", "fill": "C5", "greedy": "C7", "greedy_refine": "C8", "gnn_dmon": "C9",
           "mlp": "C1", "gnn_noctx": "C2", "gat": "C3", "gnn_ppo": "C4", "gnn": "C0"}
 
 
 def run_baselines(k, eps, seeds):
     """Returns {method: {group: {seed: [per-graph metric dicts]}}} and wall-clock seconds."""
     groups = build_test_sets(k)
-    methods = ["random", "greedy", "greedy_refine", "gnn_dmon"]
+    methods = ["random", "fill", "greedy", "greedy_refine", "gnn_dmon"]
     out = {m: {g: {} for g in groups} for m in methods}
     secs = {m: 0.0 for m in methods}
     for seed in seeds:
@@ -50,6 +51,8 @@ def run_baselines(k, eps, seeds):
             for G in graphs:
                 t0 = time.time(); p = random_balanced(G, k, eps, rng); secs["random"] += time.time() - t0
                 rows["random"].append(evaluate_partition(G, p, k, eps))
+                t0 = time.time(); p = sequential_fill(G, k, eps); secs["fill"] += time.time() - t0
+                rows["fill"].append(evaluate_partition(G, p, k, eps))
                 t0 = time.time(); p = greedy(G, k, eps); secs["greedy"] += time.time() - t0
                 rows["greedy"].append(evaluate_partition(G, p, k, eps))
                 t0 = time.time(); p = greedy_refine(G, k, eps); secs["greedy_refine"] += time.time() - t0

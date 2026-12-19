@@ -12,11 +12,12 @@ Project 3 of the *Graph Neural Networks + Reinforcement Learning* undergraduate 
 
 1. **A simple heuristic wins.** Greedy assignment followed by local refinement cuts **40% of edges** on average, against **about 62%** for every reinforcement-learning agent. It is best on 5 of the 7 test groups; an unsupervised GNN wins the other two.
 2. **The RL agents learned a trivial rule.** Every RL variant lands within 0.01 of *sequential fill*, a no-learning rule that fills partition 1, then 2, and so on, in breadth-first order (mean cut ratio 0.623). Training improves the agents from the random level (about 0.75) to exactly that point and no further.
-3. **Neither the encoder nor the RL algorithm matters here.** GraphSAGE, graph attention (GAT), a plain MLP with no graph network, A2C and PPO all end within 0.01 of each other. PPO reaches the plateau about three times faster.
+3. **At k = 4, neither the encoder nor the RL algorithm matters.** GraphSAGE, graph attention (GAT), a plain MLP with no graph network, A2C and PPO all end within 0.01 of each other. PPO reaches the plateau about three times faster.
 4. **Imitation helps; RL on top does not.** Pre-training the agent to imitate greedy lowers its cut ratio to 0.593. Further RL training adds nothing, and the validation set preferred the imitation-only model in 4 of 5 seeds.
 5. **The gap is about learning, not information.** Giving the agent exactly the information greedy uses did not help (0.626 against 0.619).
+6. **With two groups, PPO can escape the trivial rule.** At k = 2, A2C and the MLP agent again learn only the fill rule, but PPO escapes it in 2 of 5 seeds. The best seed nearly matches greedy + refinement on synthetic graphs and beats it on three real networks, the only case in the project where RL beats the best heuristic.
 
-The conclusion is a negative result, reported as such: within this training budget, the GNN + RL agent does not learn more than the order in which nodes are placed.
+The conclusion is a negative result, reported as such: with 4 groups and this training budget, the GNN + RL agent does not learn more than the order in which nodes are placed. With 2 groups, PPO sometimes learns a genuinely structure-aware policy, which supports the diagnosis that the obstacle is optimisation.
 
 ## Contents
 
@@ -35,7 +36,7 @@ The conclusion is a negative result, reported as such: within this training budg
 
 ## Problem
 
-Split the nodes of a graph into **k = 4 groups** so that:
+Split the nodes of a graph into **k = 4 groups** (a second experiment uses k = 2) so that:
 
 - as few edges as possible connect different groups (**cut ratio**, lower is better), and
 - the groups have nearly equal size (**imbalance**, lower is better). A hard limit allows each group at most 5% more than an equal share.
@@ -118,6 +119,29 @@ The synthetic graphs are generated with 4 hidden groups, so for them a correct a
 
 The ranking matches the cut ratio. Every RL agent recovers the hidden groups exactly as well as sequential fill, imitation lifts the agent part of the way towards greedy, and greedy + refinement recovers them far better than anything else (0.897 on the 300-node graphs). With degree or random node order, the RL agents score about 0, confirming that their partitions follow the node order rather than the graph's structure. Means over 5 seeds for learned methods; full table with standard deviations: [`results/ari.md`](results/ari.md).
 
+### Two-way partitioning (k = 2)
+
+To check whether the findings depend on the number of groups, the proposed agent (A2C), the MLP agent and the PPO agent were also trained to split the graphs into **2 groups**, 5 seeds each, on graphs generated with 2 hidden groups. Results are in [`results/k2/summary.md`](results/k2/summary.md) and [`results/k2/ari.md`](results/k2/ari.md).
+
+| Method | Cut ratio, all 7 groups | Synthetic graphs | Real graphs | ARI, synthetic |
+|---|---|---|---|---|
+| Random balanced | 0.502 | 0.501 | 0.503 | 0.000 |
+| Sequential fill (= greedy at k = 2) | 0.310 | 0.269 | 0.340 | 0.496 |
+| MLP + RL (no GNN) | 0.310 | 0.269 | 0.340 | 0.496 |
+| GNN + RL (A2C), proposed | 0.310 | 0.269 | 0.340 | 0.496 |
+| GNN + PPO, mean of 5 seeds | 0.263 ± 0.059 | 0.192 | 0.316 | 0.686 ± 0.233 |
+| GNN + PPO, best seed (seed 1) | 0.173 | 0.077 | 0.245 | not computed per seed |
+| GNN, unsupervised (no RL) | 0.355 | 0.437 | 0.294 | 0.116 |
+| **Greedy + refinement** | **0.171** | **0.063** | 0.253 | **1.000** |
+
+![Two-way partitioning: the PPO seeds that escaped the fill rule](figures/k2_comparison.png)
+
+- **At k = 2, greedy and sequential fill give identical results on every test graph** (their partitions were compared node by node on the 18 synthetic and small real graphs): in breadth-first order, a new node's placed neighbours are almost all in the first group, so greedy keeps choosing it until it is full.
+- **A2C and the MLP agent again learn exactly the fill rule** in every seed. Their best checkpoint is the first one validated (update 25); nothing better appears later.
+- **PPO escapes the fill rule in 2 of 5 seeds.** Their training cut ratio drops from about 0.31 to 0.12–0.15 around updates 200 and 310, and validation selects late checkpoints (updates 350 and 300). The other 3 PPO seeds stay at the fill level.
+- **The best PPO seed nearly matches greedy + refinement on synthetic graphs (0.077 against 0.063) and beats it on three real networks**: Les Misérables (0.248 against 0.299), Davis Southern Women (0.247 against 0.326) and email-Eu-core (0.253 against 0.258). This is the only case in the project where an RL agent beats the best heuristic on any test graph.
+- Two of five seeds is a small, high-variance result, but it supports the diagnosis below: with the same encoder and the same state, the agent *can* learn a structure-aware policy when the decision is simpler and the optimiser explores enough. The obstacle is optimisation, not representation.
+
 ## Research contribution: why does RL lose?
 
 A GNN with an actor-critic agent is a standard combination, so this project does not claim a new method. Its contribution is a **controlled diagnostic study** of why the agent loses to greedy, with three hypotheses:
@@ -182,10 +206,11 @@ The `results/` folder already contains every reported number, figure, log and tr
 python run_all.py --jobs 4             # any system, including Windows PowerShell
 bash run_all.sh                        # macOS / Linux alternative (JOBS=4 bash run_all.sh)
 python src/ari_report.py               # agreement with the hidden groups (a few minutes)
-python src/make_figures.py             # the two README figures in figures/
+python src/make_figures.py             # the two main README figures in figures/
+python src/make_k2_figure.py           # the k = 2 figure
 ```
 
-`run_all.py` trains 80 agents (5 seeds each), runs every baseline, and writes all tables and plots to `results/`:
+`run_all.py` trains 95 agents (5 seeds each), runs every baseline, and writes all tables and plots to `results/`:
 
 | Experiment | Agents |
 |---|---|
@@ -193,8 +218,9 @@ python src/make_figures.py             # the two README figures in figures/
 | Reward-weight sensitivity, `w_bal` = 0, 2, 5 | 15 |
 | Size-limit sensitivity, `eps` = 0, 0.10, 0.20 | 15 |
 | Contribution study: 5 variants | 25 |
+| Two-way partitioning (k = 2): GNN + RL, MLP + RL, GNN + PPO | 15 |
 
-Expect roughly 1.5–2.5 hours with 4–6 parallel jobs on a laptop with 16 GB of RAM. Each job uses 1–2 GB; with 8 GB of RAM use `--jobs 2`. If the run stops, the same command resumes and skips finished agents; `--fresh` reruns everything. `--part main` or `--part contribution` runs one half.
+Expect roughly 1.5–2.5 hours with 4–6 parallel jobs on a laptop with 16 GB of RAM. Each job uses 1–2 GB; with 8 GB of RAM use `--jobs 2`. If the run stops, the same command resumes and skips finished agents; `--fresh` reruns everything. `--part main`, `--part contribution` or `--part k2` runs one part; `k2` is the two-way (k = 2) experiment, 15 agents, written to `results/k2/`.
 
 Train a single configuration:
 
@@ -225,6 +251,7 @@ graph-rl-partitioning/
 │   ├── <variant>_seed<s>.json   per-run training log and test metrics
 │   ├── <variant>_seed<s>.pt     trained model (best validation checkpoint)
 │   ├── sweep_wbal_*/  sweep_eps_*/  contribution/   runs of each study
+│   ├── k2/                   two-way (k = 2) experiment: tables, plots, runs
 └── src/
     ├── graphs.py             graph generation and loading, node orders, splits
     ├── env.py                partitioning environment, reward, metrics
@@ -237,6 +264,7 @@ graph-rl-partitioning/
     ├── contribution_report.py   contribution study tables and plot
     ├── ari_report.py         agreement with the hidden groups (Adjusted Rand Index)
     ├── make_figures.py       README figures
+    ├── make_k2_figure.py     k = 2 README figure
     ├── download_data.py      downloads the SNAP test graph
     └── prepare_data.py       exports every graph to data/
 ```
@@ -298,7 +326,7 @@ All settings are in `config.json`.
 
 | Parameter | Value |
 |---|---|
-| Groups `k` | 4 |
+| Groups `k` | 4 (two-way experiment: 2) |
 | Size tolerance `eps` | 0.05 (sensitivity: 0, 0.10, 0.20) |
 | Reward weights `w_cut`, `w_bal` | 1.0, 0.5 (sensitivity: `w_bal` = 0, 2, 5) |
 | Encoder | 2 layers, 64 units (GAT: 2 heads) |
@@ -321,6 +349,7 @@ The RL settings were fixed before the final runs, using the training cut ratio o
 - **Short training.** 400 updates (3,200 episodes) per agent. Longer training, curriculum learning or a different action design could change the ranking; they were not tested.
 - **Weak baselines by industry standards.** Multilevel partitioners such as METIS or KaHIP are much stronger than greedy + refinement and were not included.
 - **Few real graphs.** Four real networks, each a single instance; results on them are indicative.
+- **Small two-way study.** At k = 2 only three agents were trained, without ablations, and PPO's success depends strongly on the seed (2 of 5). More seeds and longer training would be needed to say how often PPO escapes the fill rule.
 - **Fixed node order.** The agent decides groups but not the order of nodes, which the contribution study shows dominates its result.
 - **Hard size limit.** Because balance is enforced by the mask, the reward weight has no effect; a soft constraint would be needed to study a real trade-off.
 - **The unsupervised GNN optimises on each test graph directly.** This is standard for that kind of method but gives it access to the test graph's structure.
